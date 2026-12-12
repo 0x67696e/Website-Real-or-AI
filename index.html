@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or AI?</title>
+<meta name="description" content="Some of these images are photos, some were made by AI. Can you tell which is which?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Start -->
+  <section id="screen-start" class="screen" aria-labelledby="start-title">
+    <h1 id="start-title" class="title">Real<br>or AI?</h1>
+    <p class="lede">You'll see <span id="count">a few</span> images. Some are real photos. The rest were made by AI. Decide which is which, then see how you did.</p>
+
+    <fieldset class="confidence">
+      <legend>Before you start: how good are you at spotting AI images?</legend>
+      <div class="scale" role="radiogroup">
+        <label><input type="radio" name="conf" value="1"><span>1</span></label>
+        <label><input type="radio" name="conf" value="2"><span>2</span></label>
+        <label><input type="radio" name="conf" value="3"><span>3</span></label>
+        <label><input type="radio" name="conf" value="4"><span>4</span></label>
+        <label><input type="radio" name="conf" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-ends"><span>Not good</span><span>Very good</span></div>
+    </fieldset>
+
+    <button id="btn-start" class="btn btn-primary" disabled>Start the game</button>
+    <p class="fineprint">Your answers are saved anonymously for a COMP301 student research project at Capilano University. No names, emails or other personal information are collected.</p>
+  </section>
+
+  <!-- Play -->
+  <section id="screen-play" class="screen" hidden aria-live="polite">
+    <div class="topbar">
+      <span id="progress"></span>
+      <span id="category">People</span>
+    </div>
+    <div class="track" aria-hidden="true"><div id="track-fill"></div></div>
+
+    <figure class="mount">
+      <div class="frame">
+        <img id="photo" alt="Image to judge">
+        <svg class="ring" viewBox="0 0 200 120" aria-hidden="true" preserveAspectRatio="none">
+          <path id="ring-path" d="M30 62 C 26 22, 170 12, 176 58 C 182 104, 36 112, 24 70 C 20 50, 60 30, 110 28" />
+        </svg>
+        <span id="scrawl" class="scrawl" aria-hidden="true"></span>
+      </div>
+      <figcaption id="frame-no">Frame 01</figcaption>
+    </figure>
+
+    <div id="choices" class="choices">
+      <button class="btn btn-choice" data-guess="real"><span class="key">R</span> Real photo</button>
+      <button class="btn btn-choice" data-guess="ai"><span class="key">A</span> Made by AI</button>
+    </div>
+
+    <div id="reveal" class="reveal" hidden>
+      <p id="verdict" class="verdict"></p>
+      <p id="clue" class="clue"></p>
+      <button id="btn-next" class="btn btn-primary">Next image</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-result" class="screen" hidden aria-labelledby="result-title">
+    <div class="score-mount">
+      <p class="score-label" id="result-title">Your score</p>
+      <p class="score"><span id="score">0</span><span class="of">/<span id="total"></span></span></p>
+      <p id="score-line" class="score-line"></p>
+    </div>
+
+    <h2>By type of image</h2>
+    <ul id="breakdown" class="breakdown"></ul>
+
+    <p id="confidence-line" class="confidence-line"></p>
+
+    <h2>How to spot AI images</h2>
+    <ul class="tips">
+      <li><strong>Zoom in on the details.</strong> Hands, teeth, earrings, glasses, and text on signs or book spines are still where AI most often slips.</li>
+      <li><strong>Check the background.</strong> Look for lines that bend, objects that melt into each other, or patterns that repeat too neatly.</li>
+      <li><strong>Be wary of "too perfect".</strong> Glossy skin, flawless lighting and everything in sharp focus are common in AI images and rare in phone photos.</li>
+      <li><strong>Check where it came from.</strong> Find who posted it first, and run a reverse image search with Google Lens or TinEye.</li>
+      <li><strong>Look for labels.</strong> Some AI tools attach Content Credentials you can check at contentcredentials.org/verify, but they are easy to strip off.</li>
+    </ul>
+    <p class="warning">The newest AI images often have none of these flaws. If an image matters, check the source before you share it.</p>
+
+    <div class="actions">
+      <button id="btn-again" class="btn btn-primary">Play again</button>
+      <button id="btn-credits" class="btn btn-quiet">Image credits</button>
+    </div>
+    <p id="send-status" class="fineprint"></p>
+  </section>
+
+  <!-- Credits -->
+  <section id="screen-credits" class="screen" hidden aria-labelledby="credits-title">
+    <h2 id="credits-title">Image credits</h2>
+    <ul id="credit-list" class="credit-list"></ul>
+    <button id="btn-back" class="btn btn-quiet">Back to my score</button>
+  </section>
+
+</main>
+<script src="config.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

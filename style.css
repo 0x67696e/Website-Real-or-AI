@@ -93,14 +93,15 @@ h2 {
 #track-fill { height: 100%; width: 0; background: var(--ink); transition: width 0.3s ease; }
 
 .mount {
-  margin: 0 0 18px;
+  width: min(100%, calc(56vh * 0.8 + 30px));
+  margin: 0 auto 18px;
   background: var(--mount);
   border: 1px solid var(--mount-edge);
   border-radius: var(--radius-mount);
   padding: 14px 14px 8px;
   box-shadow: 3px 4px 0 var(--mount-edge);
 }
-.frame { position: relative; aspect-ratio: 1 / 1; background: #d8dee2; overflow: hidden; }
+.frame { position: relative; aspect-ratio: 4 / 5; background: #d8dee2; overflow: hidden; }
 .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mount figcaption {
   font-family: "Permanent Marker", cursive;
